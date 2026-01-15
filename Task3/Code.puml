@@ -1,0 +1,42 @@
+@startuml Код_Обработчик_Данных
+
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/master/C4_Component.puml
+
+class Image {
+  +uint32 format
+  +uint32 width
+  +uint32 height
+  +uint32 pix_per_pixel
+  +datetime timestamp
+  +List<Animal> detections
+}
+
+class Animal {
+  +String type_name
+  +int32 type
+  +int32 type_prediction_confidence
+  +BoundingBox bounding_box
+  +List<Condition> states
+  +bool isSame(Animal)
+}
+
+class BoundingBox {
+  +int32 pos_X
+  +int32 pos_Y
+  +int32 width
+  +int32 height
+}
+
+class Condition {
+  +String type_name
+  +int32 type
+  +int32 type_prediction_confidence
+}
+
+Image "1" -- "0..*" Animal : has
+Animal "1" -- "0..*" Condition : has
+Animal "1" -- "1" BoundingBox : includes
+
+@enduml
