@@ -1,0 +1,22 @@
+@startuml Компонент_Видео_Аналитики
+
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(FitLifeSystem, "Видеонаблюдение") {
+  Container(video_analys, "Видео аналитика", "Python", "Оценка и наблюдение за скотом")
+  Container(iot_gateway, "IoT шлюз", "Node-RED", "Ретрансляция команд и данных")
+}
+
+Container(video_analys, "Видео аналитика", "Python", "Оценка и наблюдение за скотом") {
+  Component(декодер, "Декодер видео потока", "FFmpeg")
+  Component(модуль_обработки, "Нейросетевой модуль", "Поиск животных и их оценка")
+  Component(логический_модуль, "Обработчик данных", "Пересчет найденных животных, генерация отчетов и событий")
+}
+
+Rel(декодер, модуль_обработки, "Передает декодированные кадры", "raw image")
+Rel(модуль_обработки, логический_модуль, "Передает результат обработки", "JSON")
+Rel(логический_модуль, iot_gateway, "Сообщает о событии", "gRPC")
+Rel(логический_модуль, iot_gateway, "Лог оценки скота и события", "LoRaWAN")
+@enduml
